@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.Hafiv Apandi portofolio</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    mist: '#F1F4F2',
+                    sageStone: '#E5ECE8',
+                    sageDeep: '#D8E3DD',
+                    forestInk: '#14211D',
+                    slateMuted: '#4E615B',
+                    lineSoft: '#CBD6D0',
+                    terracotta: '#E05A36',
+                    terracottaDark: '#C44726',
+                    moss: '#25634B',
+                },
+                fontFamily: {
+                    display: ['Plus Jakarta Sans', 'sans-serif'],
+                    sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    mono: ['JetBrains Mono', 'monospace'],
+                },
+                borderRadius: {
+                    bento: '20px',
+                    card: '16px',
+                }
+            }
+        }
+    }
+</script>
+
+<style>
+    body {
+        background-color: #F1F4F2;
+        color: #14211D;
+        background-image:
+            radial-gradient(circle at 12% 8%, rgba(224, 90, 54, 0.06) 0%, transparent 34%),
+            radial-gradient(circle at 88% 18%, rgba(37, 99, 75, 0.07) 0%, transparent 38%),
+            radial-gradient(#CBD6D0 0.7px, transparent 0.7px);
+        background-size: 100% 100%, 100% 100%, 22px 22px;
+        overflow-x: hidden;
+    }
+
+    ::selection {
+        background-color: #E05A36;
+        color: #F1F4F2;
+    }
+
+
+    section[id],
+    main[id] {
+        scroll-margin-top: 84px;
+    }
+
+    .bento-card {
+        background-color: rgba(241, 244, 242, 0.86);
+        border: 1px solid #CBD6D0;
+        border-radius: 18px;
+        transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .bento-card:hover {
+        border-color: #9FB2A8;
+        background-color: #F7F9F8;
+        box-shadow: 0 10px 26px -18px rgba(20, 33, 29, 0.28);
+    }
+
+    .bento-surface {
+    background-color: #E5ECE8;
+        border: 1px solid #CBD6D0;
+        border-radius: 18px;
+    }
+
+
+    .nav-pill {
+        position: relative;
+        color: #4E615B;
+        padding: 6px 12px;
+        border-radius: 9999px;
+        transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-pill:hover {
+        color: #14211D;
+        background-color: #E5ECE8;
+    }
+
+    .nav-pill.is-active {
+        color: #14211D;
+        font-weight: 600;
+        background-color: #E5ECE8;
+        box-shadow: inset 0 0 0 1px #CBD6D0;
+    }
+
+    .nav-pill.is-active::after {
+        content: '';
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-left: 6px;
+        border-radius: 9999px;
+        background-color: #E05A36;
+        vertical-align: middle;
+    }
+
+
+    .drawer-backdrop {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .drawer-panel {
+        transform: translateX(100%);
+        transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer-backdrop.open .drawer-panel {
+        transform: translateX(0);
+    }
+</style>
+</head>
+
+<body class="font-sans antialiased">
+
+
+    <header class="sticky top-0 z-40 bg-mist/85 backdrop-blur-md border-b border-lineSoft">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="h-16 flex items-center justify-between gap-4">
+                <a href="#home"
+                    class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-forestInk hover:text-terracotta transition-colors flex items-center gap-2 shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-terracotta inline-block"></span>
+                    <span>hafiv.dev</span>
+                </a>
+
+
+                <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1.5 text-sm">
+                    <a href="#home" data-nav="home" class="nav-pill is-active">Home</a>
+                    <a href="#about" data-nav="about" class="nav-pill">About</a>
+                    <a href="#projects" data-nav="projects" class="nav-pill">Projects</a>
+                    <a href="#skills" data-nav="skills" class="nav-pill">Skills</a>
+                    <a href="#contact" data-nav="contact" class="nav-pill">Contact</a>
+                </nav>
+
+
+                <div
+                    class="hidden lg:flex items-center gap-2 font-mono text-[11px] text-slateMuted bg-sageStone px-3 py-1.5 rounded-full border border-lineSoft">
+                    <span class="w-1.5 h-1.5 rounded-full bg-moss"></span>
+                    <span>Lombok · Mataram</span>
+                </div>
+
+                <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu-panel"
+                    aria-label="Buka atau tutup menu navigasi"
+                    class="md:hidden px-3 py-2 rounded-xl bg-sageStone border border-lineSoft text-forestInk hover:bg-sageDeep transition-colors flex items-center gap-1.5 font-mono text-xs font-medium">
+                    <span id="mobile-menu-label">MENU</span>
+                    <svg id="icon-hamburger" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                    <svg id="icon-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+
+            <div id="mobile-menu-panel" class="hidden md:hidden pb-4 pt-2 border-t border-lineSoft">
+                <nav aria-label="Navigasi Mobile" class="flex flex-col space-y-1 font-mono text-xs">
+                    <a href="#home" data-nav="home"
+                        class="mobile-nav-link py-2.5 px-3.5 rounded-xl bg-sageStone/70 text-forestInk font-semibold">01
+                        / Home</a>
+                    <a href="#about" data-nav="about"
+                        class="mobile-nav-link py-2.5 px-3.5 rounded-xl hover:bg-sageStone/60 text-slateMuted">02 /
+                        About</a>
+                    <a href="#projects" data-nav="projects"
+                        class="mobile-nav-link py-2.5 px-3.5 rounded-xl hover:bg-sageStone/60 text-slateMuted">03 /
+                        Projects</a>
+                    <a href="#skills" data-nav="skills"
+                        class="mobile-nav-link py-2.5 px-3.5 rounded-xl hover:bg-sageStone/60 text-slateMuted">04 /
+                        Skills</a>
+                    <a href="#contact" data-nav="contact"
+                        class="mobile-nav-link py-2.5 px-3.5 rounded-xl hover:bg-sageStone/60 text-slateMuted">05 /
+                        Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+
+    <main id="home" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+
+            <div class="lg:col-span-8 bento-card p-6 sm:p-9 lg:p-10 flex flex-col justify-between">
+                <div>
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sageStone border border-lineSoft font-mono text-[11px] text-forestInk mb-5">
+                        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                        <span>Teknik Informatika · Semester 3 · Universitas Teknolgi Mataram</span>
+                    </div>
+
+                    <h1
+                        class="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.08] text-forestInk mb-5">
+                        M. <span class="text-terracotta">Hafiv</span> Apandi
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slateMuted leading-relaxed max-w-2xl mb-8">
+                        Mahasiswa Teknik Informatika di universitas teknologi  Mataram yang sedang merangkai aplikasi desktop <span
+                            class="font-mono text-xs sm:text-sm text-forestInk bg-sageStone px-2 py-0.5 rounded-md">Python</span>
+                        (<span class="font-mono text-xs sm:text-sm">tkinter</span>, <span
+                            class="font-mono text-xs sm:text-sm">JSON</span>, <span
+                            class="font-mono text-xs sm:text-sm">os/shutil</span>), halaman web interaktif <span
+                            class="font-mono text-xs sm:text-sm">HTML/CSS/JS</span> untuk layar HP & desktop, serta
+                        basis data relasional dan <span class="font-mono text-xs sm:text-sm">PHP</span> di <span
+                            class="font-mono text-xs sm:text-sm">XAMPP</span>.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="#projects"
+                        class="px-5 py-3 rounded-xl bg-terracotta text-mist font-mono text-xs sm:text-sm font-medium hover:bg-terracottaDark transition-colors inline-flex items-center gap-2">
+                        <span>Jelajahi Projects</span>
+                        <span>&darr;</span>
+                    </a>
+                    <a href="#contact"
+                        class="px-5 py-3 rounded-xl bg-sageStone border border-lineSoft text-forestInk font-mono text-xs sm:text-sm font-medium hover:bg-sageDeep transition-colors">
+                        Hubungi Saya
+                    </a>
+                </div>
+            </div>
+
+
+            <div class="lg:col-span-4 flex flex-col gap-5">
+
+
+                <aside class="bento-surface p-5 sm:p-6">
+                    <div class="flex items-center justify-between font-mono text-[11px] text-slateMuted mb-3">
+                        <span>WAKTU LOKAL</span>
+                        <span
+                            class="px-2 py-0.5 rounded-full bg-mist border border-lineSoft text-moss font-medium">UTC+8</span>
+                    </div>
+                    <div id="wita-clock"
+                        class="font-mono text-2xl sm:text-[26px] font-semibold tracking-tight text-forestInk">
+                        --:--:-- WITA
+                    </div>
+                    <p class="font-mono text-[11px] text-slateMuted mt-1.5">
+                        Asia/Makassar · Lombok & Mataram
+                    </p>
+                </aside>
+
+
+                <div class="bento-card p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div
+                            class="font-mono text-[11px] uppercase tracking-wider text-terracotta font-semibold mb-2.5">
+                            Catatan Status
+                        </div>
+                        <p class="text-sm text-forestInk/90 leading-relaxed mb-4">
+                            Membagi waktu antara perkuliahan Semester 3, eksperimen kode harian di VS Code & XAMPP.
+                         <span class="font-medium"></span>.
+                        </p>
+                    </div>
+
+                    <div
+                        class="pt-3 border-t border-lineSoft flex flex-wrap gap-1.5 font-mono text-[11px] text-slateMuted">
+                        <span class="px-2.5 py-1 rounded-full bg-sageStone/80">Python GUI</span>
+                        <span class="px-2.5 py-1 rounded-full bg-sageStone/80">Web & Mobile</span>
+                        <span class="px-2.5 py-1 rounded-full bg-sageStone/80">SQL</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+
+    <section id="about" class="py-16 sm:py-24 border-t border-lineSoft">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="mb-8 sm:mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-terracotta font-semibold block mb-2">02 /
+                    ABOUT</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-forestInk max-w-2xl">
+                    Belajar dari logika kelas dan eksperimen kode.
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+
+                <div
+                    class="lg:col-span-7 bento-card p-6 sm:p-8 space-y-4 text-sm sm:text-base text-forestInk/90 leading-relaxed">
+                    <p>
+                        Saya menempuh pendidikan Teknik Informatika di kawasan Mataram, dan kini berada di
+                        <strong class="font-semibold text-forestInk">Semester 3</strong>. Di bangku kuliah, beberapa
+                        mata kuliah membantu cara saya merapikan logika dan membaca data—seperti <strong
+                            class="font-semibold text-forestInk">Matematika Diskrit</strong> untuk ketelitian syarat dan
+                        relasi, <strong class="font-semibold text-forestInk">Statistika & Probabilitas</strong> untuk
+                        memahami ukuran dan sebaran data, serta <strong class="font-semibold text-forestInk">Arsitektur
+                            & Organisasi Komputer</strong> untuk melihat hubungan perangkat lunak dengan cara kerja
+                        sistem.
+                    </p>
+                    <p>
+                        Lewat mata kuliah <strong class="font-semibold text-forestInk">Technopreneurship</strong> serta
+                        praktik langsung di lapangan, saya juga terlibat dalam usaha <strong
+                            class="font-semibold text-forestInk">kaos + sablon</strong> dan pembuatan halaman web
+                        sederhana. Di sini saya belajar bahwa kode dan antarmuka paling berguna ketika benar-benar
+                        membantu proses kerja—mulai dari pencatatan data produk sampai tampilan halaman yang nyaman
+                        dibuka di HP.
+                    </p>
+                    <p class="text-slateMuted">
+                        Target saya sederhana: terus memperbaiki alur program yang masih kaku, menulis kode yang jelas
+                        dibaca ulang, dan mendokumentasikan hal-hal kecil yang saya pelajari.
+                    </p>
+                </div>
+
+
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+
+                    <div class="bento-surface p-5">
+                        <div class="font-mono text-[11px] uppercase text-terracotta font-semibold mb-1.5">Mata Kuliah
+                            Sem. 3</div>
+                        <h3 class="font-display text-base font-bold text-forestInk mb-2">Pondasi Logika, Data & Sistem
+                        </h3>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slateMuted">
+                            <li>· <span class="text-forestInk font-medium">Matematika Diskrit</span> (logika, himpunan,
+                                aturan syarat)</li>
+                            <li>· <span class="text-forestInk font-medium">Statistika & Probabilitas</span> (ringkasan &
+                                pola data)</li>
+                            <li>· <span class="text-forestInk font-medium">Arsitektur & Organisasi Komputer</span> (alur
+                                eksekusi)</li>
+                        </ul>
+                    </div>
+
+                    <div class="bento-card p-5">
+                        <div class="font-mono text-[11px] uppercase text-moss font-semibold mb-1.5">Technopreneurship &
+                            Lapangan</div>
+                        <h3 class="font-display text-base font-bold text-forestInk mb-1.5"> Web Praktis
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slateMuted leading-relaxed">
+                            Menggabungkan catatan queri basis data lokal, dan halaman
+                            web ringan yang mudah diakses pengguna.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <section id="projects" class="py-16 sm:py-24 border-t border-lineSoft">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 sm:mb-10">
+                <div>
+                    <span
+                        class="font-mono text-xs uppercase tracking-widest text-terracotta font-semibold block mb-2">03
+                        / PROJECTS</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-forestInk">
+                        Proyek & Studi Kasus
+                    </h2>
+                </div>
+                <p class="font-mono text-xs text-slateMuted">
+                    Klik kartu atau tombol untuk membuka rincian alur & cuplikan kode.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+
+                <article onclick="openProjectDrawer('seleksi')"
+                    class="bento-card p-6 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-center justify-between font-mono text-xs mb-4">
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone text-forestInk font-semibold">01 ·
+                                PYTHON</span>
+                            <span class="text-slateMuted group-hover:text-terracotta transition-colors">Studi Kasus
+                                &nearr;</span>
+                        </div>
+
+                        <h3
+                            class="font-display text-xl font-bold text-forestInk group-hover:text-terracotta transition-colors mb-2.5">
+                            Sistem Seleksi & Verifikasi Mahasiswa
+                        </h3>
+
+                        <p class="text-sm text-slateMuted leading-relaxed mb-5">
+                            Aplikasi desktop Python dengan <code
+                                class="font-mono text-xs text-forestInk">tkinter filedialog</code> untuk memilih berkas,
+                            penyimpanan <code class="font-mono text-xs text-forestInk">JSON</code>, pemindahan file via
+                            <code class="font-mono text-xs text-forestInk">os/shutil</code>, serta penyaringan kelayakan
+                            berbasis nilai dan kelengkapan berkas.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-forestInk mb-5">
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone/80">Python</span>
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone/80">tkinter filedialog</span>
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone/80">JSON</span>
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone/80">os/shutil</span>
+                        </div>
+                        <button type="button" onclick="event.stopPropagation(); openProjectDrawer('seleksi');"
+                            class="w-full py-2.5 px-4 rounded-xl bg-sageStone group-hover:bg-terracotta group-hover:text-mist text-forestInk font-mono text-xs font-medium transition-colors text-center">
+                            Buka Detail Studi Kasus &rarr;
+                        </button>
+                    </div>
+                </article>
+
+
+                <article onclick="openProjectDrawer('webkustom')"
+                    class="bento-card p-6 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-center justify-between font-mono text-xs mb-4">
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone text-forestInk font-semibold">02 · WEB &
+                                MOBILE</span>
+                            <span class="text-slateMuted group-hover:text-terracotta transition-colors">Studi Kasus
+                                &nearr;</span>
+                        </div>
+
+                        <h3
+                            class="font-display text-xl font-bold text-forestInk group-hover:text-terracotta transition-colors mb-2.5">
+                            Halaman Web Interaktif & Kustom
+                        </h3>
+
+                        <p class="text-sm text-slateMuted leading-relaxed mb-5">
+                            Halaman web <code class="font-mono text-xs text-forestInk">HTML</code>, <code
+                                class="font-mono text-xs text-forestInk">CSS</code>, dan <code
+                                class="font-mono text-xs text-forestInk">JS</code> yang dirancang nyaman dibuka di layar
+                            HP—mencakup halaman sapaan/semangat interaktif serta halaman permintaan maaf beranimasi
+                            bunga.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-forestInk mb-5">
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone/80">HTML</span>
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone/80">CSS</span>
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone/80">JavaScript</span>
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone/80">Mobile View</span>
+                        </div>
+                        <button type="button" onclick="event.stopPropagation(); openProjectDrawer('webkustom');"
+                            class="w-full py-2.5 px-4 rounded-xl bg-sageStone group-hover:bg-terracotta group-hover:text-mist text-forestInk font-mono text-xs font-medium transition-colors text-center">
+                            Buka Detail Studi Kasus &rarr;
+                        </button>
+                    </div>
+                </article>
+
+
+                <article onclick="openProjectDrawer('basisdata')"
+                    class="bento-card p-6 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-center justify-between font-mono text-xs mb-4">
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone text-forestInk font-semibold">03 · SQL &
+                                PHP</span>
+                            <span class="text-slateMuted group-hover:text-terracotta transition-colors">Studi Kasus
+                                &nearr;</span>
+                        </div>
+
+                        <h3
+                            class="font-display text-xl font-bold text-forestInk group-hover:text-terracotta transition-colors mb-2.5">
+                            Basis Data Relasional & Pemrosesan Form
+                        </h3>
+
+                        <p class="text-sm text-slateMuted leading-relaxed mb-5">
+                            Pengelolaan tabel relasional di <code class="font-mono text-xs text-forestInk">XAMPP</code>
+                            / MySQL (<code class="font-mono text-xs text-forestInk">SELECT</code>, <code
+                                class="font-mono text-xs text-forestInk">UPDATE</code>, <code
+                                class="font-mono text-xs text-forestInk">DELETE</code>, serta <code
+                                class="font-mono text-xs text-forestInk">DCL</code>), pemrosesan form <code
+                                class="font-mono text-xs text-forestInk">PHP</code>, dan katalog produk kaos sablon.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-forestInk mb-5">
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone/80">XAMPP / MySQL</span>
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone/80">SQL & DCL</span>
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone/80">PHP Form</span>
+                            <span class="px-2.5 py-1 rounded-full bg-sageStone/80">Katalog Sablon</span>
+                        </div>
+                        <button type="button" onclick="event.stopPropagation(); openProjectDrawer('basisdata');"
+                            class="w-full py-2.5 px-4 rounded-xl bg-sageStone group-hover:bg-terracotta group-hover:text-mist text-forestInk font-mono text-xs font-medium transition-colors text-center">
+                            Buka Detail Studi Kasus &rarr;
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <section id="skills" class="py-16 sm:py-24 border-t border-lineSoft">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="mb-8 sm:mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-terracotta font-semibold block mb-2">04 /
+                    SKILLS</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-forestInk">
+                    Keahlian & Perkakas Kerja
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+                <!-- Skill 1 -->
+                <div class="bento-card p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="font-mono text-[11px] text-terracotta font-semibold mb-2">01 / DESKTOP & FILE</div>
+                        <h3 class="font-display text-lg font-bold text-forestInk mb-2.5">
+                            Python & Desktop GUI
+                        </h3>
+                        <p class="text-sm text-slateMuted leading-relaxed mb-4">
+                            Membuat antarmuka desktop ringan dengan <code
+                                class="font-mono text-xs text-forestInk">tkinter</code>, memilih berkas lewat dialog,
+                            menyimpan data <code class="font-mono text-xs text-forestInk">JSON</code>, dan mengelola
+                            folder/file dengan <code class="font-mono text-xs text-forestInk">os</code> serta <code
+                                class="font-mono text-xs text-forestInk">shutil</code>.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-lineSoft font-mono text-[11px] text-forestInk">
+                        Python · tkinter · JSON · os/shutil
+                    </div>
+                </div>
+
+                <div class="bento-card p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="font-mono text-[11px] text-terracotta font-semibold mb-2">02 / FRONT-END</div>
+                        <h3 class="font-display text-lg font-bold text-forestInk mb-2.5">
+                            HTML/CSS/JS & VS Code Live Server
+                        </h3>
+                        <p class="text-sm text-slateMuted leading-relaxed mb-4">
+                            Menyusun halaman web responsif, tata letak yang ramah dibuka di HP, dan animasi interaktif
+                            sembari memantau hasil secara langsung melalui Live Server di VS Code.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-lineSoft font-mono text-[11px] text-forestInk">
+                        HTML · CSS · JS · Live Server
+                    </div>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="bento-card p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="font-mono text-[11px] text-terracotta font-semibold mb-2">03 / DATA & BACKEND LOKAL
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-forestInk mb-2.5">
+                            XAMPP / SQL / PHP
+                        </h3>
+                        <p class="text-sm text-slateMuted leading-relaxed mb-4">
+                            Mengelola basis data lokal di XAMPP, menulis kueri <code
+                                class="font-mono text-xs text-forestInk">SELECT</code>, <code
+                                class="font-mono text-xs text-forestInk">UPDATE</code>, <code
+                                class="font-mono text-xs text-forestInk">DELETE</code>, serta pengaturan <code
+                                class="font-mono text-xs text-forestInk">DCL</code> dan pemrosesan form <code
+                                class="font-mono text-xs text-forestInk">PHP</code>.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-lineSoft font-mono text-[11px] text-forestInk">
+                        XAMPP · MySQL · SQL/DCL · PHP
+                    </div>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="bento-card p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="font-mono text-[11px] text-terracotta font-semibold mb-2">04 / ANALISIS</div>
+                        <h3 class="font-display text-lg font-bold text-forestInk mb-2.5">
+                            Logika & Matematika Terapan
+                        </h3>
+                        <p class="text-sm text-slateMuted leading-relaxed mb-4">
+                            Memanfaatkan logika proposisional, himpunan, dan aturan syarat dari Matematika Diskrit serta
+                            dasar Statistika & Probabilitas untuk merancang alur kondisi dan evaluasi data.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-lineSoft font-mono text-[11px] text-forestInk">
+                        Matematika Diskrit · Statistika
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <section id="contact" class="py-16 sm:py-24 border-t border-lineSoft">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Kolom Kiri: Info & Salin Email Sekali Klik -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bento-surface p-6 sm:p-7">
+                        <span
+                            class="font-mono text-xs uppercase tracking-widest text-terracotta font-semibold block mb-2">05
+                            / CONTACT</span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-forestInk mb-3">
+                            Terhubung & Kirim Pesan
+                        </h2>
+                        <p class="text-sm text-slateMuted leading-relaxed mb-6">
+                            Terbuka untuk diskusi seputar proyek web sederhana, skrip Python, catatan kuliah
+                            Informatika, atau pesanan dan katalog kaos sablon.
+                        </p>
+
+                        <div class="p-4 rounded-2xl bg-mist border border-lineSoft">
+                            <span class="font-mono text-[11px] uppercase text-slateMuted block mb-1.5">Email
+                                Utama</span>
+                            <div class="flex items-center justify-between gap-2">
+                                <code id="email-text"
+                                    class="font-mono text-xs sm:text-sm font-semibold text-forestInk select-all">hafiv.apandi@mail.com</code>
+                                <button type="button" onclick="copyContactEmail()"
+                                    class="px-3.5 py-2 rounded-xl bg-forestInk text-mist font-mono text-xs font-medium hover:bg-terracotta transition-colors shrink-0">
+                                    Salin Email
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="lg:col-span-7">
+                    <form id="simple-contact-form" novalidate class="bento-card p-6 sm:p-8 space-y-4">
+                        <div>
+                            <label for="name-input"
+                                class="block font-mono text-xs uppercase text-forestInk font-medium mb-1.5">Nama
+                                *</label>
+                            <input id="name-input" type="text" placeholder="Nama lengkap Anda"
+                                class="w-full px-4 py-3 rounded-xl bg-sageStone/50 border border-lineSoft text-sm text-forestInk focus:outline-none focus:border-terracotta focus:bg-mist transition-colors">
+                            <p id="name-error" class="hidden font-mono text-xs text-terracotta mt-1">Mohon isi nama Anda
+                                (minimal 2 huruf).</p>
+                        </div>
+
+                        <div>
+                            <label for="email-input"
+                                class="block font-mono text-xs uppercase text-forestInk font-medium mb-1.5">Email
+                                *</label>
+                            <input id="email-input" type="email" placeholder="nama@email.com"
+                                class="w-full px-4 py-3 rounded-xl bg-sageStone/50 border border-lineSoft text-sm text-forestInk focus:outline-none focus:border-terracotta focus:bg-mist transition-colors">
+                            <p id="email-error" class="hidden font-mono text-xs text-terracotta mt-1">Mohon masukkan
+                                alamat email yang valid.</p>
+                        </div>
+
+                        <div>
+                            <label for="message-input"
+                                class="block font-mono text-xs uppercase text-forestInk font-medium mb-1.5">Pesan
+                                *</label>
+                            <textarea id="message-input" rows="4"
+                                placeholder="Ceritakan keperluan, proyek, atau pertanyaan Anda..."
+                                class="w-full px-4 py-3 rounded-xl bg-sageStone/50 border border-lineSoft text-sm text-forestInk focus:outline-none focus:border-terracotta focus:bg-mist transition-colors"></textarea>
+                            <p id="message-error" class="hidden font-mono text-xs text-terracotta mt-1">Pesan minimal 6
+                                karakter.</p>
+                        </div>
+
+                        <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                            <button type="submit"
+                                class="px-5 py-3 rounded-xl bg-terracotta text-mist font-mono text-xs sm:text-sm font-medium hover:bg-terracottaDark transition-colors">
+                                Kirim Pesan &rarr;
+                            </button>
+                            <span id="form-status" class="font-mono text-xs text-moss font-medium hidden">Pesan berhasil
+                                dicatat. Terima kasih sudah menghubungi!</span>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="border-t border-lineSoft py-7 bg-sageStone/55">
+        <div
+            class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-slateMuted">
+            <span>&copy; 2026 M.Hafiv Apandi · Lombok & Mataram</span>
+            <a href="#home" class="text-forestInk hover:text-terracotta font-medium">Kembali ke atas &uarr;</a>
+        </div>
+    </footer>
+
+
+    <div id="project-drawer"
+        class="drawer-backdrop fixed inset-0 z-50 bg-forestInk/40 backdrop-blur-xs flex justify-end"
+        onclick="if(event.target === this) closeProjectDrawer()">
+        <div
+            class="drawer-panel w-full max-w-xl bg-mist h-full overflow-y-auto border-l border-lineSoft p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between pb-4 mb-6 border-b border-lineSoft">
+                    <span id="drawer-code-label" class="font-mono text-xs uppercase text-terracotta font-semibold">STUDI
+                        KASUS</span>
+                    <button type="button" onclick="closeProjectDrawer()"
+                        class="px-3 py-1.5 rounded-xl bg-sageStone border border-lineSoft font-mono text-xs text-forestInk hover:bg-forestInk hover:text-mist transition-colors">
+                        Tutup [ESC]
+                    </button>
+                </div>
+
+                <h3 id="drawer-title" class="font-display text-2xl sm:text-3xl font-bold text-forestInk mb-4">Judul
+                    Proyek</h3>
+
+                <div class="space-y-5 text-sm leading-relaxed text-forestInk/90">
+                    <div class="p-4 rounded-2xl bg-sageStone/75 border border-lineSoft">
+                        <div class="font-mono text-[11px] uppercase text-slateMuted mb-1">Alur & Kebutuhan</div>
+                        <p id="drawer-desc"></p>
+                    </div>
+
+                    <div class="rounded-2xl overflow-hidden border border-lineSoft">
+                        <div class="px-4 py-2.5 bg-forestInk text-mist font-mono text-xs flex justify-between">
+                            <span id="drawer-filename">contoh.py</span>
+                            <span>CUPLIKAN KODE</span>
+                        </div>
+                        <pre id="drawer-snippet"
+                            class="p-4 bg-[#172420] text-[#E9F0EC] font-mono text-xs overflow-x-auto leading-relaxed"></pre>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-mist border border-lineSoft">
+                        <div class="font-mono text-[11px] uppercase text-slateMuted mb-2">Catatan Pengerjaan</div>
+                        <ul id="drawer-notes" class="list-disc pl-5 space-y-1.5 text-sm text-forestInk/90"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-lineSoft flex items-center justify-between font-mono text-xs">
+                <span class="text-slateMuted">M.Hafiv Apandi</span>
+                <a href="#contact" onclick="closeProjectDrawer()"
+                    class="text-terracotta font-medium hover:underline">Tanya tentang proyek ini &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="toast"
+        class="fixed bottom-5 right-5 z-50 translate-y-14 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-forestInk text-mist px-4 py-2.5 rounded-xl font-mono text-xs shadow-lg">
+            <span id="toast-message">Tersalin</span>
+        </div>
+    </div>
+
+   
+    <script>
+
+        function updateWitaClock() {
+            const el = document.getElementById('wita-clock');
+            if (!el) return;
+            try {
+                const now = new Date();
+                const timeStr = new Intl.DateTimeFormat('id-ID', {
+                    timeZone: 'Asia/Makassar',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                }).format(now);
+                el.textContent = `${timeStr} WITA`;
+            } catch (_) {
+                el.textContent = `${new Date().toTimeString().slice(0, 8)} WITA`;
+            }
+        }
+        updateWitaClock();
+        setInterval(updateWitaClock, 1000);
+
+   
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobilePanel = document.getElementById('mobile-menu-panel');
+        const mobileLabel = document.getElementById('mobile-menu-label');
+        const iconHam = document.getElementById('icon-hamburger');
+        const iconClose = document.getElementById('icon-close');
+
+        function setMobileMenu(open) {
+            mobileBtn.setAttribute('aria-expanded', String(open));
+            mobilePanel.classList.toggle('hidden', !open);
+            mobileLabel.textContent = open ? 'TUTUP' : 'MENU';
+            iconHam.classList.toggle('hidden', open);
+            iconClose.classList.toggle('hidden', !open);
+        }
+
+        mobileBtn.addEventListener('click', () => {
+            const isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
+            setMobileMenu(!isOpen);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+            link.addEventListener('click', () => setMobileMenu(false));
+        });
+
+        const trackedIds = ['home', 'about', 'projects', 'skills', 'contact'];
+        const desktopLinks = document.querySelectorAll('header nav[aria-label="Navigasi Utama"] .nav-pill');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function updateActiveNav() {
+            const scrollPos = window.scrollY + 135;
+            let currentId = 'home';
+
+            trackedIds.forEach((id) => {
+                const section = document.getElementById(id);
+                if (section && section.offsetTop <= scrollPos) {
+                    currentId = id;
+                }
+            });
+
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 24) {
+                currentId = 'contact';
+            }
+
+            desktopLinks.forEach((link) => {
+                link.classList.toggle('is-active', link.getAttribute('data-nav') === currentId);
+            });
+
+            mobileLinks.forEach((link) => {
+                const active = link.getAttribute('data-nav') === currentId;
+                link.classList.toggle('bg-sageStone', active);
+                link.classList.toggle('text-forestInk', active);
+                link.classList.toggle('font-semibold', active);
+                link.classList.toggle('text-slateMuted', !active);
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+
+
+        const projectDetails = {
+            seleksi: {
+                code: 'PROYEK 01 · PYTHON DESKTOP',
+                title: 'Sistem Seleksi & Verifikasi Mahasiswa',
+                desc: 'Pengguna memilih berkas pendaftaran lewat tkinter filedialog, data pendaftar disimpan dan dibaca kembali dari JSON, berkas yang lolos disalin/dipindahkan menggunakan modul os dan shutil, lalu kelayakan disaring berdasarkan nilai serta kelengkapan berkas.',
+                filename: 'verifikasi_seleksi.py',
+                snippet: `import os, shutil, json
+from tkinter import filedialog
+
+def cek_kelayakan(peserta, nilai_minimal=75):
+    berkas_valid = bool(peserta.get("berkas")) and os.path.exists(peserta["berkas"])
+    nilai_cukup = float(peserta.get("nilai", 0)) >= nilai_minimal
+    return berkas_valid and nilai_cukup
+
+def arsipkan_berkas(sumber, folder_tujuan):
+    os.makedirs(folder_tujuan, exist_ok=True)
+    shutil.copy2(sumber, folder_tujuan)`,
+                notes: [
+                    'Memisahkan aturan kelulusan nilai dan pengecekan berkas agar mudah disesuaikan.',
+                    'Menyimpan data dalam format JSON agar mudah diperiksa dan diolah ulang.'
+                ]
+            },
+            webkustom: {
+                code: 'PROYEK 02 · WEB & MOBILE',
+                title: 'Halaman Web Interaktif & Kustom',
+                desc: 'Merakit halaman web ringan dengan HTML, CSS, dan JavaScript untuk sapaan/semangat interaktif maupun halaman permintaan maaf beranimasi bunga yang nyaman dibuka langsung di layar HP.',
+                filename: 'animasi_bunga.css',
+                snippet: `.kelopak-bunga {
+  transform-origin: bottom center;
+  animation: ayunKelopak 3.6s ease-in-out infinite;
+}
+
+@keyframes ayunKelopak {
+  0%, 100% { transform: rotate(-3deg) scale(1); }
+  50% { transform: rotate(3deg) scale(1.04); }
+}`,
+                notes: [
+                    'Menata ukuran huruf dan jarak tombol agar mudah dibaca serta disentuh di layar ponsel.',
+                    'Menjaga animasi tetap ringan agar halaman cepat dimuat.'
+                ]
+            },
+            basisdata: {
+                code: 'PROYEK 03 · SQL & PHP',
+                title: 'Basis Data Relasional & Pemrosesan Form',
+                desc: 'Mengelola tabel relasional di XAMPP/MySQL dengan perintah SELECT, UPDATE, DELETE, dan DCL (pengaturan hak akses), memproses input form lewat PHP, serta mencatat katalog produk kaos sablon.',
+                filename: 'katalog_sablon.sql',
+                snippet: `SELECT id_kaos, nama_desain, ukuran, stok
+FROM katalog_sablon
+WHERE stok > 0
+ORDER BY nama_desain ASC;
+
+UPDATE katalog_sablon
+SET stok = stok - 1
+WHERE id_kaos = 12;`,
+                notes: [
+                    'Menghubungkan struktur kolom tabel basis data dengan form input PHP.',
+                    'Membantu pencatatan stok serta pesanan produk kaos sablon secara rapi.'
+                ]
+            }
+        };
+
+        const drawer = document.getElementById('project-drawer');
+
+        function openProjectDrawer(key) {
+            const item = projectDetails[key];
+            if (!item) return;
+
+            document.getElementById('drawer-code-label').textContent = item.code;
+            document.getElementById('drawer-title').textContent = item.title;
+            document.getElementById('drawer-desc').textContent = item.desc;
+            document.getElementById('drawer-filename').textContent = item.filename;
+            document.getElementById('drawer-snippet').textContent = item.snippet;
+
+            const notesEl = document.getElementById('drawer-notes');
+            notesEl.innerHTML = item.notes.map((n) => `<li>${n}</li>`).join('');
+
+            drawer.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectDrawer() {
+            drawer.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && drawer.classList.contains('open')) {
+                closeProjectDrawer();
+            }
+        });
+
+
+        let toastTimeout;
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = text;
+            toast.classList.remove('translate-y-14', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-14', 'opacity-0');
+            }, 2600);
+        }
+
+        function copyContactEmail() {
+            const email = document.getElementById('email-text').textContent.trim();
+            const helper = document.createElement('input');
+            helper.value = email;
+            document.body.appendChild(helper);
+            helper.select();
+            try {
+                document.execCommand('copy');
+                showToast('Email disalin: ' + email);
+            } catch (_) {
+                showToast('Email: ' + email);
+            }
+            document.body.removeChild(helper);
+        }
+
+
+        const contactForm = document.getElementById('simple-contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nameInput = document.getElementById('name-input');
+            const emailInput = document.getElementById('email-input');
+            const messageInput = document.getElementById('message-input');
+
+            const nameErr = document.getElementById('name-error');
+            const emailErr = document.getElementById('email-error');
+            const messageErr = document.getElementById('message-error');
+            const statusEl = document.getElementById('form-status');
+
+            let isValid = true;
+
+            if (nameInput.value.trim().length < 2) {
+                nameErr.classList.remove('hidden');
+                isValid = false;
+            } else {
+                nameErr.classList.add('hidden');
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+                emailErr.classList.remove('hidden');
+                isValid = false;
+            } else {
+                emailErr.classList.add('hidden');
+            }
+
+            if (messageInput.value.trim().length < 6) {
+                messageErr.classList.remove('hidden');
+                isValid = false;
+            } else {
+                messageErr.classList.add('hidden');
+            }
+
+            if (isValid) {
+                statusEl.classList.remove('hidden');
+                showToast('Pesan berhasil dicatat');
+                contactForm.reset();
+                setTimeout(() => {
+                    statusEl.classList.add('hidden');
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+
+</html>
